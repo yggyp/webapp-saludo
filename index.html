@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Webapp Saludo</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; }
+    .card { border: 1px solid #ddd; border-radius: 12px; padding: 16px; }
+    input { width: 100%; padding: 10px; font-size: 16px; margin-top: 8px; }
+    button { padding: 10px 14px; font-size: 16px; margin-top: 12px; cursor: pointer; }
+    #out { margin-top: 14px; font-size: 18px; }
+    .muted { color: #666; font-size: 13px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h2>Prueba: enviar nombre al backend</h2>
+
+  <div class="card">
+    <label>Tu nombre</label>
+    <input id="nombre" placeholder="Ej. Yanet" />
+    <button id="btn">Enviar</button>
+    <div id="out"></div>
+    <div class="muted">Backend: https://webapp-saludo.onrender.com</div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("btn");
+    const nombre = document.getElementById("nombre");
+    const out = document.getElementById("out");
+
+    async function enviar() {
+      out.textContent = "Enviando...";
+      try {
+        const res = await fetch("https://webapp-saludo.onrender.com/saludo", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nombre: nombre.value })
+        });
+        const data = await res.json();
+        out.textContent = data.mensaje || "Sin respuesta";
+      } catch (e) {
+        out.textContent = "Error al conectar con el backend.";
+      }
+    }
+
+    btn.addEventListener("click", enviar);
+    nombre.addEventListener("keydown", (e) => { if (e.key === "Enter") enviar(); });
+  </script>
+</body>
+</html>
